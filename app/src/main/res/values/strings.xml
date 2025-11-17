@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App / Login -->
+    <string name="app_name">HealthMate</string>
+    <string name="continue_with_sso">Continue with SSO</string>
+    <string name="login">Log in</string>
+    <string name="login_with_biometrics">Log in with biometrics</string>
+    <string name="cd_logo">HealthMate logo</string>
+    <string name="cd_biometrics">Biometric login</string>
+
+    <!-- Home screen -->
+    <string name="hm_greeting">Good afternoon, Jane!</string>
+    <string name="hm_activity">Activity</string>
+    <string name="hm_steps">Steps</string>
+    <string name="hm_workouts">Workouts</string>
+    <string name="hm_calories">Calories</string>
+    <string name="hm_daily_goals">Daily Goals</string>
+    <string name="hm_reminder_lunch">Don’t forget to log your lunch!</string>
+    <string name="hm_workout">Workout</string>
+    <string name="hm_upper_body">Upper Body</string>
+    <string name="hm_ten_exercises">10 exercises</string>
+    <string name="hm_log">Log</string>
+    <string name="hm_nutrition">Nutrition</string>
+    <string name="hm_of_1800_kcal">of 1,800 kcal</string>
+
+    <!-- Home screen numeric values (moved from hard-coded) -->
+    <string name="hm_steps_count">7,520</string>
+    <string name="hm_workouts_count">2</string>
+    <string name="hm_calories_value">932</string>
+    <string name="hm_daily_cals_value">1,200</string>
+
+    <!-- Bottom tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_log">Log</string>
+    <string name="tab_goals">Goals</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Accessibility / content descriptions -->
+    <string name="cd_info_icon">Info icon</string>
+    <string name="cd_alert_icon">Alert icon</string>
+    <string name="cd_workout_illustration">Workout illustration</string>
+
+    <!-- Workout / Nutrition page -->
+    <string name="wk_title_nutrition">Nutrition</string>
+    <string name="wk_search_food">Search food or scan</string>
+
+    <string name="wk_breakfast">Breakfast</string>
+    <string name="wk_oats_100g">Oats (100g)</string>
+    <string name="wk_389_kcal">389 kcal</string>
+
+    <string name="wk_lunch">Lunch</string>
+    <string name="wk_5km_run">5 km Run</string>
+    <string name="wk_28min40s">28 min 40 s</string>
+
+    <string name="wk_guided_workouts">Guided Workouts</string>
+    <string name="wk_HIIT">HIIT</string>
+    <string name="wk_10min">10 min</string>
+    <string name="wk_yoga">Yoga</string>
+    <string name="wk_20min">20 min</string>
+    <string name="wk_strength">Strength</string>
+    <string name="wk_30min">30 min</string>
+
+    <string name="wk_kcal_progress_title">Calories</string>
+    <string name="wk_kcal_value">1,560 / 2,100 kcal</string>
+
+    <!-- Reports screen -->
+    <string name="rp_title_reports">Reports</string>
+    <string name="rp_weekly">Weekly</string>
+    <string name="rp_monthly">Monthly</string>
+    <string name="rp_weekly_progress">Weekly Progress</string>
+    <string name="rp_cd_chart_placeholder">Chart placeholder</string>
+
+    <!-- Weekday labels -->
+    <string name="rp_mon">Mon</string>
+    <string name="rp_tue">Tue</string>
+    <string name="rp_wed">Wed</string>
+    <string name="rp_thu">Thu</string>
+    <string name="rp_fri">Fri</string>
+    <string name="rp_sat">Sat</string>
+    <string name="rp_sun">Sun</string>
+
+    <!-- Stats -->
+    <string name="rp_avg_workouts">Average&#10;Workouts</string>
+    <string name="rp_avg_workouts_value">4</string>
+    <string name="rp_calories_burned">Calories&#10;Burned</string>
+    <string name="rp_calories_burned_value">3,500 kcal</string>
+
+    <!-- Settings -->
+    <string name="st_title_settings">Settings</string>
+    <string name="st_search">Search</string>
+
+    <string name="st_section_account">Account</string>
+    <string name="st_edit_profile">Edit Profile</string>
+    <string name="st_change_password">Change Password</string>
+    <string name="st_notifications">Notifications</string>
+
+    <string name="st_section_more">MORE</string>
+    <string name="st_privacy_policy">Privacy Policy</string>
+    <string name="st_help_support">Help &amp; Support</string>
+    <string name="st_about">About</string>
+
+    <!-- Sign Up -->
+    <string name="su_title">Create account</string>
+    <string name="su_full_name">Full name</string>
+    <string name="su_email">Email</string>
+    <string name="su_password">Password</string>
+    <string name="su_confirm_password">Confirm password</string>
+    <string name="su_create_account">Create account</string>
+    <string name="su_have_account">Already have an account? Log in</string>
+
+</resources>

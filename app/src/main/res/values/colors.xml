@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="hm_purple">#6C63FF</color>
+
+    <!-- Surfaces / text -->
+    <color name="hm_surface">#F6F1FF</color>
+    <color name="hm_card">#FFFFFFFF</color>
+    <color name="hm_on_surface">#1E1E1E</color>
+    <color name="hm_outline">#E6E6F0</color>
+</resources>
