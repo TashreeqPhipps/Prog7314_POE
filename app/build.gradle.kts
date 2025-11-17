@@ -1,6 +1,10 @@
 plugins {
+    // your existing aliases
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+
+    // apply google services plugin to the app module
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -26,6 +30,7 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -36,7 +41,6 @@ android {
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -45,4 +49,14 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+    // -------- Firebase: recommended additions --------
+    // BOM (controls versions)
+    implementation(platform("com.google.firebase:firebase-bom:32.1.1"))
+
+    // pick the products you need (examples)
+    implementation("com.google.firebase:firebase-auth-ktx")
+    implementation("com.google.firebase:firebase-firestore-ktx")
+    implementation("com.google.firebase:firebase-analytics-ktx")
+    // -------------------------------------------------
 }

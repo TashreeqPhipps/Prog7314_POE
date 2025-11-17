@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "465208389686",
+    "project_id": "healthmate-10ba9",
+    "storage_bucket": "healthmate-10ba9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:465208389686:android:66cc242adb6046352d2897",
+        "android_client_info": {
+          "package_name": "com.example.healthmatedesign"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAR4MX3S_iU09m-Kp2Ch-7jltxBwMzFPi8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
