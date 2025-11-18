@@ -1,9 +1,8 @@
 plugins {
-    // your existing aliases
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
 
-    // apply google services plugin to the app module
+    // apply google services plugin to the app module (project-level should expose the plugin)
     id("com.google.gms.google-services")
 }
 
@@ -41,6 +40,7 @@ android {
 }
 
 dependencies {
+    // existing libs (using version catalog)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -50,13 +50,16 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-    // -------- Firebase: recommended additions --------
-    // BOM (controls versions)
+    // -------- Firebase + Google Sign-In additions --------
+    // BOM - controls versions for Firebase libs
     implementation(platform("com.google.firebase:firebase-bom:32.1.1"))
 
-    // pick the products you need (examples)
+    // Firebase SDKs (KTX)
     implementation("com.google.firebase:firebase-auth-ktx")
     implementation("com.google.firebase:firebase-firestore-ktx")
     implementation("com.google.firebase:firebase-analytics-ktx")
-    // -------------------------------------------------
+
+    // Google Sign-In (Play services auth)
+    implementation("com.google.android.gms:play-services-auth:20.7.0")
+    // -----------------------------------------------------
 }

@@ -9,6 +9,10 @@
     <string name="cd_logo">HealthMate logo</string>
     <string name="cd_biometrics">Biometric login</string>
 
+    <!-- IMPORTANT: replace this value with the web client id from google-services.json -->
+    <!-- client[].oauth_client[].client_id (client_type 3) -->
+    <string name="default_web_client_id">YOUR_WEB_CLIENT_ID_FROM_GOOGLE_SERVICES_JSON</string>
+
     <!-- Home screen -->
     <string name="hm_greeting">Good afternoon, Jane!</string>
     <string name="hm_activity">Activity</string>

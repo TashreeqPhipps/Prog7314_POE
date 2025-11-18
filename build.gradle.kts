@@ -1,14 +1,14 @@
-// Top-level build.gradle.kts
+// Top-Level build.gradle.kts
 
 plugins {
-    // keep your existing aliases if you use version catalogs
+    // Version catalog plugin aliases
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false
 
-    // expose google-services plugin to subprojects but don't apply at root
+    // Expose Google Services plugin to submodules
     id("com.google.gms.google-services") version "4.3.15" apply false
 }
 
 buildscript {
-    // usually not required with pluginManagement + plugin id above, but kept empty if needed
+    // Usually empty because we use pluginManagement above.
 }

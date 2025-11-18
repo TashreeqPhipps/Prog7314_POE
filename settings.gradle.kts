@@ -4,6 +4,11 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
+
+    plugins {
+        // Register the Google Services plugin with version
+        id("com.google.gms.google-services") version "4.3.15"
+    }
 }
 
 dependencyResolutionManagement {
