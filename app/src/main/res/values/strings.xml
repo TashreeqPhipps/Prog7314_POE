@@ -9,9 +9,9 @@
     <string name="cd_logo">HealthMate logo</string>
     <string name="cd_biometrics">Biometric login</string>
 
-    <!-- IMPORTANT: replace this value with the web client id from google-services.json -->
+    <!-- IMPORTANT: replace this value with the web client id from google-services.json / Google Cloud -->
     <!-- client[].oauth_client[].client_id (client_type 3) -->
-    <string name="default_web_client_id">YOUR_WEB_CLIENT_ID_FROM_GOOGLE_SERVICES_JSON</string>
+    <string name="default_web_client_id">PASTE_YOUR_WEB_CLIENT_ID_HERE</string>
 
     <!-- Home screen -->
     <string name="hm_greeting">Good afternoon, Jane!</string>
@@ -28,7 +28,7 @@
     <string name="hm_nutrition">Nutrition</string>
     <string name="hm_of_1800_kcal">of 1,800 kcal</string>
 
-    <!-- Home screen numeric values (moved from hard-coded) -->
+    <!-- Home screen numeric values -->
     <string name="hm_steps_count">7,520</string>
     <string name="hm_workouts_count">2</string>
     <string name="hm_calories_value">932</string>
@@ -40,12 +40,12 @@
     <string name="tab_goals">Goals</string>
     <string name="tab_settings">Settings</string>
 
-    <!-- Accessibility / content descriptions -->
+    <!-- Accessibility -->
     <string name="cd_info_icon">Info icon</string>
     <string name="cd_alert_icon">Alert icon</string>
     <string name="cd_workout_illustration">Workout illustration</string>
 
-    <!-- Workout / Nutrition page -->
+    <!-- Workout / Nutrition -->
     <string name="wk_title_nutrition">Nutrition</string>
     <string name="wk_search_food">Search food or scan</string>
 
@@ -68,14 +68,14 @@
     <string name="wk_kcal_progress_title">Calories</string>
     <string name="wk_kcal_value">1,560 / 2,100 kcal</string>
 
-    <!-- Reports screen -->
+    <!-- Reports -->
     <string name="rp_title_reports">Reports</string>
     <string name="rp_weekly">Weekly</string>
     <string name="rp_monthly">Monthly</string>
     <string name="rp_weekly_progress">Weekly Progress</string>
     <string name="rp_cd_chart_placeholder">Chart placeholder</string>
 
-    <!-- Weekday labels -->
+    <!-- Weekdays -->
     <string name="rp_mon">Mon</string>
     <string name="rp_tue">Tue</string>
     <string name="rp_wed">Wed</string>

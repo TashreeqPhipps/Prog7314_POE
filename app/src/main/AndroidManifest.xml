@@ -11,7 +11,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.HealthMateDesign">
 
-        <!-- Launcher activity (your login screen) -->
+        <!-- Launcher Activity (Main entry point) -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -21,12 +21,17 @@
             </intent-filter>
         </activity>
 
-        <!-- Sign in screen -->
+        <!-- Sign In screen -->
         <activity
             android:name=".SignInActivity"
             android:exported="false" />
 
-        <!-- Home screen (dashboard) -->
+        <!-- Sign Up screen -->
+        <activity
+            android:name=".SignUpActivity"
+            android:exported="false" />
+
+        <!-- Home screen -->
         <activity
             android:name=".HomeActivity"
             android:exported="false" />
