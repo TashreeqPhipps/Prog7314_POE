@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.util.Patterns
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -14,16 +15,15 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.ktx.Firebase
 import com.google.firebase.firestore.ktx.firestore
+import com.google.firebase.ktx.Firebase
 
 class SignInActivity : AppCompatActivity() {
 
     private val TAG = "SignInActivity"
 
     private lateinit var auth: FirebaseAuth
-    private lateinit var db: FirebaseFirestore
+    private val db = Firebase.firestore
 
     private lateinit var etEmail: TextInputEditText
     private lateinit var etPassword: TextInputEditText
@@ -61,31 +61,73 @@ class SignInActivity : AppCompatActivity() {
 
         // Init Firebase
         auth = FirebaseAuth.getInstance()
-        db = Firebase.firestore
 
         // Views
         etEmail = findViewById(R.id.etEmail)
         etPassword = findViewById(R.id.etPassword)
         btnSignIn = findViewById(R.id.btnSignIn)
-        // Make sure you added the google sign-in button in layout with id btnGoogleSignIn
+        // If your layout uses a different id for Google / SSO button, adjust this id
         btnGoogleSignIn = findViewById(R.id.btnGoogleSignIn)
 
-        // Email sign-in (placeholder behavior)
+        // Email/password sign-in
         btnSignIn.setOnClickListener {
             val email = etEmail.text?.toString()?.trim() ?: ""
             val password = etPassword.text?.toString()?.trim() ?: ""
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Please enter both email and password", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
+            if (!validateEmailPassword(email, password)) return@setOnClickListener
 
-            // TODO: implement Firebase email/password sign-in if you want:
-            // auth.signInWithEmailAndPassword(email, password)...
-            Toast.makeText(this, "Email sign-in: implement Firebase signIn if needed", Toast.LENGTH_SHORT).show()
+            // UI feedback
+            btnSignIn.isEnabled = false
+            btnSignIn.text = "Signing in..."
+
+            auth.signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener { task ->
+                    btnSignIn.isEnabled = true
+                    btnSignIn.text = getString(R.string.login) // "Log in"
+
+                    if (task.isSuccessful) {
+                        val user = auth.currentUser
+                        // Optional: require email verification
+                        // if (user != null && !user.isEmailVerified) {
+                        //     Toast.makeText(this, "Please verify your email before signing in.", Toast.LENGTH_LONG).show()
+                        //     auth.signOut()
+                        //     return@addOnCompleteListener
+                        // }
+
+                        Toast.makeText(this, "Signed in", Toast.LENGTH_SHORT).show()
+                        goToHome()
+                    } else {
+                        val msg = task.exception?.message ?: "Sign in failed"
+                        Toast.makeText(this, "Sign in failed: $msg", Toast.LENGTH_LONG).show()
+                    }
+                }
+                .addOnFailureListener { e ->
+                    btnSignIn.isEnabled = true
+                    btnSignIn.text = getString(R.string.login)
+                    Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                }
         }
 
-        // Google Sign-In button
+        // Google Sign-In button -> start Google sign-in flow
         btnGoogleSignIn.setOnClickListener { startGoogleSignIn() }
+    }
+
+    private fun validateEmailPassword(email: String, password: String): Boolean {
+        if (email.isEmpty()) {
+            etEmail.error = "Enter email"
+            etEmail.requestFocus()
+            return false
+        }
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etEmail.error = "Enter a valid email"
+            etEmail.requestFocus()
+            return false
+        }
+        if (password.length < 6) {
+            etPassword.error = "Password must be at least 6 characters"
+            etPassword.requestFocus()
+            return false
+        }
+        return true
     }
 
     private fun startGoogleSignIn() {
@@ -109,8 +151,16 @@ class SignInActivity : AppCompatActivity() {
 
     private fun firebaseAuthWithGoogle(idToken: String) {
         val credential = GoogleAuthProvider.getCredential(idToken, null)
+
+        // Disable sign-in buttons while processing
+        btnGoogleSignIn.isEnabled = false
+        btnGoogleSignIn.text = "Signing in..."
+
         auth.signInWithCredential(credential)
             .addOnCompleteListener(this) { task ->
+                btnGoogleSignIn.isEnabled = true
+                btnGoogleSignIn.text = getString(R.string.continue_with_sso) // or the string you use
+
                 if (task.isSuccessful) {
                     Log.d(TAG, "signInWithCredential:success")
                     val user = auth.currentUser
@@ -119,7 +169,8 @@ class SignInActivity : AppCompatActivity() {
                         val userDoc = mapOf(
                             "uid" to u.uid,
                             "email" to (u.email ?: ""),
-                            "displayName" to (u.displayName ?: "")
+                            "displayName" to (u.displayName ?: ""),
+                            "provider" to "google"
                         )
                         db.collection("users").document(u.uid)
                             .set(userDoc)
@@ -137,6 +188,11 @@ class SignInActivity : AppCompatActivity() {
                     Log.w(TAG, "signInWithCredential:failure", task.exception)
                     Toast.makeText(this, "Authentication failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
                 }
+            }
+            .addOnFailureListener { e ->
+                btnGoogleSignIn.isEnabled = true
+                btnGoogleSignIn.text = getString(R.string.continue_with_sso)
+                Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
             }
     }
 
